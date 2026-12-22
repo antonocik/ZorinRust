@@ -34,7 +34,7 @@ dan installer mencatat setiap perubahan ke jurnal JSON yang bisa dibalik.
 
 | Task Manager | Performa | Pengaturan bar |
 | --- | --- | --- |
-| ![Task Manager](docs/screenshots/taskmgr.png) | ![Performa](docs/screenshots/taskmgr-performance.png) | ![Pengaturan](docs/screenshots/panel-settings.png) |
+| ![Task Manager](docs/screenshots/taskmgr.png) | ![Performa](docs/screenshots/taskmgr-performance.png) | ![Pengaturan](docs/screenshots/panel-settings-id.png) |
 
 | Disk usage | Pembersih |
 | --- | --- |
@@ -146,6 +146,8 @@ terjemahan) berada di `zr-core` tanpa GTK, jadi bisa diuji tanpa layar.
 - Wayland adalah target utama. Di X11 bar menjadi jendela biasa tanpa
   layer-shell, jadi ruang layar tidak dipesan.
 - Belum ada dukungan tray/AppIndicator.
+- Terjemahan (Indonesia/Inggris) baru mencakup bar; jendela lain masih
+  berbahasa Inggris.
 - Pembersih tidak pernah menyentuh berkas pribadi: hanya lokasi yang ada di
   daftar aturan (`~/.cache`, `~/.local/share/Trash`, `~/.local/state`).
 

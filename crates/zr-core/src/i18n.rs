@@ -65,6 +65,7 @@ const STRINGS: &[(&str, &str, &str)] = &[
     ("cancel", "Cancel", "Batal"),
     ("open", "Open", "Buka"),
     ("quit_app", "Quit", "Keluar aplikasi"),
+    ("reload_apps", "Reload applications", "Muat ulang aplikasi"),
 ];
 
 pub fn t(lang: Lang, key: &str) -> &str {

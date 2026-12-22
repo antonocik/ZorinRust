@@ -379,7 +379,7 @@ impl Bar {
             content.append(&row);
         }
 
-        let reload = ui::text_button("Reload applications", "");
+        let reload = ui::text_button(t(self.lang, "reload_apps"), "");
         let bar = self.clone();
         reload.connect_clicked(move |_| {
             *bar.entries.borrow_mut() = desktop::scan(&xdg::desktop_dirs());
