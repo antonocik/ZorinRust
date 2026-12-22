@@ -1,0 +1,22 @@
+[package]
+name = "zr-panel"
+description = "ZorinRust the bar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "zr-panel"
+path = "src/main.rs"
+
+[features]
+default = ["layer-shell"]
+layer-shell = ["dep:gtk4-layer-shell"]
+
+[dependencies]
+zr-core.workspace = true
+zr-ui.workspace = true
+gtk4.workspace = true
+gtk4-layer-shell = { version = "0.5", optional = true }

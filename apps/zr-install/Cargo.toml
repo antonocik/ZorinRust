@@ -1,0 +1,15 @@
+[package]
+name = "zr-install"
+description = "ZorinRust installer: installs, updates and removes the shell, reversibly"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "zr-install"
+path = "src/main.rs"
+
+[dependencies]
+zr-core.workspace = true

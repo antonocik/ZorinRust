@@ -1,0 +1,13 @@
+[package]
+name = "zr-ui"
+description = "GTK4 helpers shared by the ZorinRust windows: theme, icons, widgets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+zr-core.workspace = true
+gtk4.workspace = true
+libc.workspace = true

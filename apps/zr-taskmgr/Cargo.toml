@@ -1,0 +1,17 @@
+[package]
+name = "zr-taskmgr"
+description = "ZorinRust the task manager"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "zr-taskmgr"
+path = "src/main.rs"
+
+[dependencies]
+zr-core.workspace = true
+zr-ui.workspace = true
+gtk4.workspace = true

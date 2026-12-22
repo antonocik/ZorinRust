@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/zr-core",
+    "crates/zr-ui",
+    "apps/zr-panel",
+    "apps/zr-launcher",
+    "apps/zr-explorer",
+    "apps/zr-taskmgr",
+    "apps/zr-du",
+    "apps/zr-clean",
+    "apps/zr-install",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.85"
+repository = "https://github.com/HuhDept/ZorinRust"
+
+[workspace.dependencies]
+zr-core = { path = "crates/zr-core" }
+zr-ui = { path = "crates/zr-ui" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+walkdir = "2.5"
+libc = "0.2"
+gtk4 = { version = "0.9", package = "gtk4", features = ["v4_10"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.release.package.zr-du]
+opt-level = 3

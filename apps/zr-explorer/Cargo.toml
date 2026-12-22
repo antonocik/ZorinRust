@@ -1,0 +1,17 @@
+[package]
+name = "zr-explorer"
+description = "ZorinRust the file manager"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "zr-explorer"
+path = "src/main.rs"
+
+[dependencies]
+zr-core.workspace = true
+zr-ui.workspace = true
+gtk4.workspace = true
