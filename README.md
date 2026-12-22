@@ -42,21 +42,42 @@ dan installer mencatat setiap perubahan ke jurnal JSON yang bisa dibalik.
 
 ## Kebutuhan
 
-- ZorinOS 17/18 atau distro lain dengan **GTK 4.10+** dan **glib 2.74+**
-- Opsional: `libgtk4-layer-shell` agar bar bisa menempel di tepi layar Wayland
+- **ZorinOS 18** (Ubuntu 24.04, GTK 4.14) atau distro lain dengan **GTK 4.10+**
+- ZorinOS 17 belum bisa: basisnya Ubuntu 22.04 dengan GTK 4.6
 - Untuk membangun: Rust 1.85+
 
 ```bash
-sudo apt install build-essential pkg-config libgtk-4-dev libgtk4-layer-shell-dev
+sudo apt install build-essential pkg-config libgtk-4-dev
 ```
 
 ## Membangun
 
 ```bash
-cargo build --release
+scripts/build.sh
+```
+
+Skrip itu menambahkan dukungan `gtk4-layer-shell` hanya bila pustakanya ada di
+sistem. Ubuntu 24.04 — basis ZorinOS 18 — belum mengemas pustaka itu, jadi bar
+menjadi jendela biasa dan tidak memesan ruang layar. Kalau ingin bar menempel di
+tepi layar Wayland:
+
+```bash
+git clone https://github.com/wmww/gtk4-layer-shell
+cd gtk4-layer-shell && meson setup build && sudo ninja -C build install && cd ..
+scripts/build.sh
 ```
 
 ## Memasang
+
+Cara tercepat di ZorinOS 18: unduh
+[binary siap pakai](https://github.com/antonocik/ZorinRust/releases) lalu
+
+```bash
+tar xzf zorinrust-0.1.0-ubuntu24.04-amd64.tar.gz
+cd zorinrust-0.1.0 && ./bin/zr-install install --prefix ~/.local
+```
+
+Dari sumber:
 
 ```bash
 ./target/release/zr-install install
@@ -127,6 +148,13 @@ excludes = [".git", "node_modules", "target"]
 max_results = 80
 content = false
 ```
+
+## Terverifikasi di
+
+Build, 118 uji, dan keenam jendela dijalankan di **Ubuntu 24.04.5** — basis
+ZorinOS 18 — dengan GTK 4.14.5 dan glibc 2.39, tanpa layer-shell. Binary di
+halaman rilis dibangun di lingkungan yang sama, jadi bisa langsung dipakai di
+ZorinOS 18.
 
 ## Uji
 

@@ -6,7 +6,7 @@ CARGO ?= cargo
 all: build
 
 build:
-	$(CARGO) build --release
+	scripts/build.sh
 
 debug:
 	$(CARGO) build

@@ -51,6 +51,20 @@ Windows mechanism it replaced.
 | Widgets/plugins with a manifest | Simplified | Components are fixed at build time; the installer still treats them as independent units. |
 | Update channel with a signed manifest | Missing | WinRust ships an update key. A Linux port would use the distro package or a signed release artifact. |
 
+## Runtime targets
+
+| Target | GTK | Status |
+| --- | --- | --- |
+| ZorinOS 18 / Ubuntu 24.04 | 4.14 | Verified: build, 118 tests, six windows under Xvfb. |
+| ZorinOS 17 / Ubuntu 22.04 | 4.6 | Not supported. `AlertDialog` needs 4.10; dropping it to a hand-built dialog is the way in if this becomes necessary. |
+| Debian 13 | 4.18 | Verified (development machine). |
+
+Ubuntu 24.04 packages `libgtk-layer-shell` (GTK3) but not
+`libgtk4-layer-shell`, so layer-shell is a cargo feature that
+`scripts/build.sh` enables only when pkg-config finds the library. Without it
+the bar is an undecorated window: visible, but it does not reserve screen space.
+Build `gtk4-layer-shell` from source to get the docked bar.
+
 ## Verification approach
 
 - `cargo test --workspace` covers ranking, layout, rules, journal, theme, i18n,

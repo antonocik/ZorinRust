@@ -19,6 +19,7 @@ tests/ui-smoke.sh, scripts/screenshots.sh   headless GUI checks.
 
 ```bash
 export PATH=$HOME/.cargo/bin:$PATH     # rustup toolchain lives in ~/.cargo
+scripts/build.sh                       # release build, layer-shell if available
 cargo test --workspace                 # 118 tests
 cargo clippy --workspace --all-targets -- -D warnings
 cargo fmt --all
@@ -50,6 +51,12 @@ scripts/screenshots.sh target/debug    # needs xvfb + imagemagick
   X11, so `zr-panel` falls back to an undecorated window; guard
   `gtk4_layer_shell::is_supported()` behind a Wayland display check or GTK logs a
   critical.
+- `gtk4-layer-shell` is an **opt-in feature** (`--features zr-panel/layer-shell`),
+  not a default. Ubuntu 24.04 (the base of ZorinOS 18) packages only the GTK3
+  variant, so a default-on dependency makes `cargo build` fail there.
+  `scripts/build.sh` probes pkg-config and enables it when present.
+- Target floor is GTK 4.10 because of `AlertDialog`; ZorinOS 17 is Ubuntu 22.04
+  with GTK 4.6 and cannot run the binaries. Verified against Ubuntu 24.04.
 - `gtk4 0.9` targets GTK 4.10. `AlertDialog` needs the `v4_10` feature (already
   enabled). `ListBox::remove_all` does not exist; remove children in a loop.
 - GTK CSS is strict: font sizes need units (`10px`, not `10`), and Adwaita paints

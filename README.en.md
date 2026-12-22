@@ -42,21 +42,41 @@ every change in a JSON journal that can be reversed.
 
 ## Requirements
 
-- ZorinOS 17/18 or any distro with **GTK 4.10+** and **glib 2.74+**
-- Optional: `libgtk4-layer-shell` so the bar can dock on Wayland
+- **ZorinOS 18** (Ubuntu 24.04, GTK 4.14) or any distro with **GTK 4.10+**
+- ZorinOS 17 does not work: it is Ubuntu 22.04 with GTK 4.6
 - To build: Rust 1.85+
 
 ```bash
-sudo apt install build-essential pkg-config libgtk-4-dev libgtk4-layer-shell-dev
+sudo apt install build-essential pkg-config libgtk-4-dev
 ```
 
 ## Build
 
 ```bash
-cargo build --release
+scripts/build.sh
+```
+
+The script adds `gtk4-layer-shell` support only when the library is present.
+Ubuntu 24.04 — the base of ZorinOS 18 — does not package it, so the bar is a
+plain window and reserves no screen space. To dock it on Wayland:
+
+```bash
+git clone https://github.com/wmww/gtk4-layer-shell
+cd gtk4-layer-shell && meson setup build && sudo ninja -C build install && cd ..
+scripts/build.sh
 ```
 
 ## Install
+
+Fastest on ZorinOS 18: grab the
+[prebuilt tarball](https://github.com/antonocik/ZorinRust/releases) and run
+
+```bash
+tar xzf zorinrust-0.1.0-ubuntu24.04-amd64.tar.gz
+cd zorinrust-0.1.0 && ./bin/zr-install install --prefix ~/.local
+```
+
+From source:
 
 ```bash
 ./target/release/zr-install install
@@ -116,6 +136,12 @@ excludes = [".git", "node_modules", "target"]
 max_results = 80
 content = false
 ```
+
+## Verified on
+
+Build, all 118 tests and every window were run on **Ubuntu 24.04.5** — the base
+of ZorinOS 18 — with GTK 4.14.5 and glibc 2.39, without layer-shell. The release
+binaries were built in the same environment, so they run on ZorinOS 18 as is.
 
 ## Tests
 

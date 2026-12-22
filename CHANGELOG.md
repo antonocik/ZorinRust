@@ -38,6 +38,14 @@ First release: WinRust's components rebuilt as native Linux programs.
 - `tests/ui-smoke.sh` launches every window under Xvfb; `scripts/screenshots.sh`
   regenerates the images used in the README.
 
+### Changed
+
+- `gtk4-layer-shell` is now an opt-in cargo feature instead of a default
+  dependency. Ubuntu 24.04, the base of ZorinOS 18, only packages the GTK3
+  variant, so the previous default made `cargo build` fail there.
+- `scripts/build.sh` builds everything and enables layer-shell when pkg-config
+  finds it; the `Makefile` uses it.
+
 ### Notes
 
 - 118 tests, `clippy` clean, `cargo fmt --check` clean.

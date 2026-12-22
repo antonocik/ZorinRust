@@ -12,7 +12,9 @@ name = "zr-panel"
 path = "src/main.rs"
 
 [features]
-default = ["layer-shell"]
+# Opt in with `--features layer-shell` where libgtk4-layer-shell is available;
+# without it the bar falls back to an undecorated window.
+default = []
 layer-shell = ["dep:gtk4-layer-shell"]
 
 [dependencies]
