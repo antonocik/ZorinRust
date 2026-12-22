@@ -138,6 +138,11 @@ without a display.
 - The cleaner only touches allow-listed locations (`~/.cache`,
   `~/.local/share/Trash`, `~/.local/state`); never personal files.
 
+## Version history
+
+See [CHANGELOG.md](CHANGELOG.md) and the
+[latest release](https://github.com/antonocik/ZorinRust/releases).
+
 ## License
 
 MIT OR Apache-2.0, as upstream. Derived from

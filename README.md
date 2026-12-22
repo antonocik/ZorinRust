@@ -151,6 +151,11 @@ terjemahan) berada di `zr-core` tanpa GTK, jadi bisa diuji tanpa layar.
 - Pembersih tidak pernah menyentuh berkas pribadi: hanya lokasi yang ada di
   daftar aturan (`~/.cache`, `~/.local/share/Trash`, `~/.local/state`).
 
+## Riwayat versi
+
+Lihat [CHANGELOG.md](CHANGELOG.md) dan
+[rilis terbaru](https://github.com/antonocik/ZorinRust/releases).
+
 ## Lisensi
 
 MIT OR Apache-2.0, sama seperti WinRust. Karya turunan dari
